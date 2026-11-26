@@ -16,6 +16,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Analytics view loads its breakdown tables on Kirby 6. The Panel there
+  runs on Vue 3, which removed `$set`, so every table threw
+  `this.$set is not a function`; the tables are now filled with a plain
+  reassignment that works on Vue 2 and Vue 3 alike (#19).
+- `composer.json` declares the supported Kirby versions in
+  `extra.kirby.compatible` (`^4.0 || ^5.0 || ^6.0`), so the Panel's system
+  view can tell whether the plugin fits the installed Kirby (#19).
 - `excludeSearch` keeps the `utm_*` parameters. It used Umami's
   `data-exclude-search`, which drops the whole query and so every campaign
   tag; the plugin's before-send helper now removes everything but `utm_*` (#13).

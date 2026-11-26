@@ -644,6 +644,11 @@
               this.error = error.message || 'Could not load stats';
             }
           },
+          // Replaces the whole object instead of adding a key to it: Vue 2
+          // (Kirby 4/5) does not see new keys, and Vue 3 (Kirby 6) has no $set.
+          setTable(key, table) {
+            this.tables = { ...this.tables, [key]: table };
+          },
           async loadTable(type) {
             const key = this.tableKey(type);
 
@@ -651,7 +656,7 @@
               return;
             }
 
-            this.$set(this.tables, key, { loading: true, error: null, rows: [], total: 0 });
+            this.setTable(key, { loading: true, error: null, rows: [], total: 0 });
 
             try {
               const response = type === 'goals'
@@ -686,9 +691,9 @@
                 }
               }
 
-              this.$set(this.tables, key, { loading: false, error: null, rows, total });
+              this.setTable(key, { loading: false, error: null, rows, total });
             } catch (error) {
-              this.$set(this.tables, key, { loading: false, error: error.message || 'Could not load ' + type, rows: [], total: 0 });
+              this.setTable(key, { loading: false, error: error.message || 'Could not load ' + type, rows: [], total: 0 });
             }
           }
         }
