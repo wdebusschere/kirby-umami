@@ -105,7 +105,7 @@
   background: var(--umami-card-back);
   border: 1px solid var(--color-border);
   border-radius: var(--rounded-lg);
-  padding: var(--spacing-5) var(--spacing-6);
+  padding: var(--spacing-5, 1.25rem) var(--spacing-6);
   margin-bottom: var(--spacing-4);
 }
 
@@ -185,7 +185,7 @@
 
 .k-umami-view .k-umami-chart {
   margin-top: var(--spacing-6);
-  padding-top: var(--spacing-5);
+  padding-top: var(--spacing-5, 1.25rem);
   border-top: 1px solid var(--color-border);
 }
 
