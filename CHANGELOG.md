@@ -16,6 +16,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Analytics view's cards have their padding again on Kirby 6. Its Panel
+  no longer defines `--spacing-5`, so the card padding was dropped and the
+  tiles, chart and tables ran into the card border.
 - The Analytics view loads its breakdown tables on Kirby 6. The Panel there
   runs on Vue 3, which removed `$set`, so every table threw
   `this.$set is not a function`; the tables are now filled with a plain
